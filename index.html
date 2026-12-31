@@ -38,6 +38,26 @@ button{background:#1a2432;border:1px solid #2c3a4d;border-radius:12px;box-shadow
 .row img.thumb{width:72px;height:56px;object-fit:contain;background:#fff;padding:2px;border-radius:8px}
 #back{display:inline-flex;align-items:center;gap:4px;width:auto;min-height:44px;margin:0 0 18px;padding:0 14px 0 6px;border:0;border-radius:22px;background:#ffffff0d;box-shadow:none;color:#b7c4d3;font-size:.92rem}
 #back svg{width:20px;height:20px;background:none;fill:none;stroke:#5a9fe0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* v8: industrial dashboard */
+:root{--acc:#6fb1f5}body[data-a=el]{--acc:#e2a35c}body[data-a=ex]{--acc:#a7a4ee}
+body{background:#0f1520 fixed}main{padding-bottom:96px}
+button{border-radius:18px;border-color:#2f3d55;background:#1c2535;transition:transform .15s,border-color .2s,box-shadow .2s}
+button:active{transform:scale(.97);border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.pane,.row .main,.top,.tiles button{border-radius:20px;background:#1c2535;border-color:#2f3d55}
+.stage{border-radius:20px}.go{background:var(--acc);border-color:var(--acc);color:#0f1520}
+h2{font-size:1.35rem;border-left:4px solid var(--acc);padding-left:10px}.ic,#back svg{stroke:var(--acc)}.bar i,.num{color:var(--acc)}.bar i{background:var(--acc)}
+.brand{display:flex;gap:12px;align-items:center;margin:6px 0}.brand svg{width:46px;height:46px;background:none;flex:none}
+.brand b{display:block;font:800 1.45rem/1.1 system-ui;letter-spacing:.06em}.brand em{font-style:normal;background:linear-gradient(90deg,#7fc4ff,#2f7de0);-webkit-background-clip:text;color:transparent}.brand small{color:#8a9bb0}
+.hero{--acc:#6fb1f5;display:block;width:100%;text-align:left;padding:16px;margin:12px 0;border-radius:24px;position:relative;overflow:hidden;animation:in .4s}
+.hero.el{--acc:#e2a35c;background:#282636;border-color:#4a3d55}.hero.ex{--acc:#a7a4ee}
+.hero .tag{display:inline-block;font-size:.75rem;letter-spacing:.08em;color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:20px;padding:3px 12px}
+.hero h3{margin:10px 0 4px;font-size:1.35rem;max-width:72%}.hero p{margin:0 0 10px;color:#b9c6d6;font-size:.92rem;max-width:70%}
+.hero img{position:absolute;right:12px;top:14px;width:86px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:4px}
+.hero>.ic{position:absolute;right:20px;top:18px;width:38px;height:38px}
+.hero .cta{display:flex;justify-content:space-between;color:var(--acc);font-weight:700;margin:8px 0}
+.tb{position:fixed;left:0;right:0;bottom:0;max-width:500px;margin:auto;display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:#121a28f7;border-top:1px solid #2f3d55;z-index:20}
+.tb[hidden]{display:none}.tb button{margin:0;border:0;background:none;box-shadow:none;text-align:center;font-size:.72rem;color:#8a9bb0;padding:4px}.tb button.on{color:var(--acc);background:#ffffff0d}.tb .ic{display:block;margin:0 auto 2px}
+#res{bottom:66px}
 </style></head><body><main id="app"></main><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const app=document.getElementById('app'),$=i=>document.getElementById(i);
@@ -169,13 +189,14 @@ function cableMenu(){
  area='cable';
  const l=Math.min(5,S.xp/150|0);
  const tiles=[['book','TERMİNLƏR','İnteraktiv lüğət',()=>terms()],['exam','İMTAHAN','Kabel imtahanı',()=>cableExam()],['steps','KARYERA YOLU','10 mərhələ',stages],['plant','3D EMALATXANA','Maşınlar və animasiya',workshop],['cable','CABLE ACADEMY','Kabel mühəndisliyi',academy],['bench','LABORATORİYA','3D iş masası',lab],['list','İSTEHSALAT','Sifariş #WH-1042',()=>order()],['iron','LEHİMLƏMƏ','Solder cup',solder],['shield','KEYFİYYƏT','Qüsuru tap',()=>defect()]];
- app.innerHTML=`<button id="hm" style="width:auto">← İstiqamətlər</button><div class="top"><div class="av">${ic('user')}</div><div style="flex:1;min-width:0"><b id="who"></b><br><small>${RANKS[l]} · Lv.${l+1}</small><br><small style="color:#8a9bb0">${S.xp} XP · Mərhələ ${S.stage||0}/10</small><div class="bar"><i style="width:${l<5?S.xp%150/1.5:100}%"></i></div></div><button class="ib" id="snd" aria-label="Səs">${ic(S.mute?'mute':'sound')}</button><button class="ib" id="cfg" aria-label="Ayarlar">${ic('gear')}</button></div>
- <div class="title">WIREMASTER <b>3D</b></div><div class="sub">CABLE MANUFACTURING SIMULATOR</div><p></p>
+ shell('book');
+ app.innerHTML=`${brand()}<button id="hm" style="width:auto">← İstiqamətlər</button><h2>KABEL TEXNOLOGİYASI</h2><div class="top"><div class="av">${ic('user')}</div><div style="flex:1;min-width:0"><b id="who"></b><br><small>${RANKS[l]} · Lv.${l+1}</small><br><small style="color:#8a9bb0">${S.xp} XP · Mərhələ ${S.stage||0}/10</small><div class="bar"><i style="width:${l<5?S.xp%150/1.5:100}%"></i></div></div><button class="ib" id="snd" aria-label="Səs">${ic(S.mute?'mute':'sound')}</button><button class="ib" id="cfg" aria-label="Ayarlar">${ic('gear')}</button></div>
+ <p></p>
  <div class="tiles">${tiles.map((t,i)=>`<button data-m="${i}" ><span class="hd">${ic(t[0])}<span>›</span></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join('')}</div>
- <nav class="nav"><button id="n0">${ic('home')}Ana Səhifə</button><button id="n1">${ic('chart')}Statistika</button><button id="n2">${ic('cup')}Uğurlar</button><button id="n3">${ic('book')}Təlimatlar</button></nav><p><small>Versiya 6.9</small></p>`;
+ <div class="row"><button id="n1">Statistika</button><button id="n2">Uğurlar</button><button id="n3">Təlimatlar</button></div>`;
  $('who').textContent=user;$('hm').onclick=home;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tone(700,.04,'sine');tiles[b.dataset.m][3]()});
- $('snd').onclick=()=>{S.mute=!S.mute;store();menu()};$('cfg').onclick=settings;$('n0').onclick=()=>scrollTo(0,0);$('n2').onclick=career;
+ $('snd').onclick=()=>{S.mute=!S.mute;store();menu()};$('cfg').onclick=settings;$('n2').onclick=career;
  $('n1').onclick=()=>page('Statistika',`<div class="pane">⭐ Təcrübə: ${S.xp} XP<br>📖 Öyrənilən termin: ${S.learned.length}/${T.length}<br>🏆 Keçilən mərhələ: ${S.stage||0}/10<br>🔧 Qəbul edilən kabel: ${S.built||0}</div>`);
  $('n3').onclick=()=>page('Təlimatlar','<div class="pane">1. Terminlərdə sözü dinləyin və mənasını öyrənin.<br>2. Emalatxana və Laboratoriyada məşq edin.<br>3. Karyera yolunda imtahan verin: növbəti mərhələ 80% ilə açılır.</div>');
 }
@@ -554,6 +575,7 @@ function colorQuiz(){
 }
 let user='';
 function welcome(){
+ if(tabs)tabs.hidden=true;
  app.innerHTML='<h1>WIREMASTER <span style="color:#20B8E8">3D</span></h1><div class="pane">Ad<br><input id="fn" autocomplete="given-name" maxlength="30" style="font-size:18px;padding:8px;border-radius:10px"><br>Soyad<br><input id="ln" autocomplete="family-name" maxlength="30" style="font-size:18px;padding:8px;border-radius:10px"><br><small>Ad yalnız bu telefonda saxlanılır.</small></div><p id="m" class="bad" aria-live="polite"></p><button class="go" id="in">Daxil ol</button>';
  try{const u=JSON.parse(localStorage.getItem('wmUser'));$('fn').value=u[0];$('ln').value=u[1]}catch(e){}
  $('in').onclick=()=>{const f=$('fn').value.trim(),l=$('ln').value.trim();if(!f||!l){$('m').textContent='Adınızı və soyadınızı yazın.';return}user=f+' '+l;try{localStorage.setItem('wmUser',JSON.stringify([f,l]))}catch(e){}menu()};
@@ -652,7 +674,8 @@ function sym(t){
 const pimg=src=>src?`<img src="${src}" alt="" style="display:block;max-width:100%;max-height:200px;margin:8px auto;background:#fff;border-radius:12px">`:'';
 function elMenu(){
  area='el';
- app.innerHTML=`<button id="hm">← İstiqamətlər</button><h2 style="color:#d98a45">ELEKTRONİKA</h2><div class="pane">Öyrənilən: ${electronicsProgress.learned.length}/${eList.length} · Ən yaxşı imtahan: ${electronicsProgress.best}%</div>${Object.keys(electronicsLessons).map((c,i)=>`<button data-c="${i}" style="border-left:4px solid #d98a45">${c} <small style="float:right">${eList.filter(x=>x.cat===c).length} ›</small></button>`).join('')}<button class="go" id="ex">Elektronika imtahanı</button><small>Şəkli olmayan komponentlərdə yalnız sxem işarəsi və məlumat göstərilir.</small>`;
+ shell('book','el');
+ app.innerHTML=`${brand()}<button id="hm" style="width:auto">← İstiqamətlər</button><h2>ELEKTRONİKA</h2><div class="pane">${meter('Öyrənilib',elPct())}<br><small>${electronicsProgress.learned.length}/${eList.length} dərs · Ən yaxşı imtahan: ${electronicsProgress.best}%</small></div>${Object.keys(electronicsLessons).map((c,i)=>`<button data-c="${i}" >${c} <small style="float:right">${eList.filter(x=>x.cat===c).length} ›</small></button>`).join('')}<button class="go" id="ex">Elektronika imtahanı</button><small>Şəkli olmayan komponentlərdə yalnız sxem işarəsi və məlumat göstərilir.</small>`;
  $('hm').onclick=home;$('ex').onclick=elExam;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>elCat(Object.keys(electronicsLessons)[b.dataset.c]));
 }
@@ -680,6 +703,7 @@ function eQ(x,type){
 // Schematic symbols that identify a type rather than one part number
 const SYM={d:'Diod',z:'Zener diodu',s:'Şottki diodu',p:'Fotodiod',v:'Varikap diodu',u:'Tunel diodu',b:'Körpü düzləndirici',c:'Kondensator',i:'Bobin',t:'TVS diodu'};
 function elExam(){
+ shell('exam','el');
  const pics=shuffle(eList.filter(x=>x.img&&x.cat!=='Diodlar')).slice(0,5).map(x=>eQ(x,2));
  const syms=shuffle(Object.keys(SYM)).slice(0,3).map(k=>({text:'Bu sxem işarəsi nəyi göstərir?',svg:sym(k),a:SYM[k],opts:four(SYM[k],Object.values(SYM)),why:'İşarə: '+SYM[k]}));
  const data=shuffle(eList.filter(x=>x.cat==='Diodlar'&&x.rt.includes('V'))).slice(0,3).map(x=>({text:'Bu göstəricilər hansı dioda aiddir?<br>'+x.rt+'<br><small>'+x.az+', '+x.pk+'</small>',a:x.n,why:`${x.n}: ${x.rt}`,opts:four(x.n,eList.filter(y=>y.cat==='Diodlar'&&y.rt!==x.rt).map(y=>y.n))}));
@@ -698,21 +722,45 @@ function runExam(qs,title,back,save,i=0,log=[]){
 }
 // ===== CABLE exam bank (kept apart from electronics) =====
 function cableExam(){
+ shell('exam');
  page('Kabel imtahanı','<button class="go" id="a">20 suallıq imtahan</button><button id="b">Qısa və dinləmə imtahanı</button>');
  $('b').onclick=oldExam;
  $('a').onclick=()=>{const qs=shuffle([...T]).slice(0,20).map((t,i)=>{const img=i%3===0&&PIC[t[0]];return{text:img?'Şəkildəki nədir?':t[2].split(t[0]).join('…'),img,a:t[0],why:`${t[0]} (${t[1]}): ${t[2]}`,opts:four(t[0],T.map(y=>y[0]))}});
   runExam(qs,'Kabel imtahanı',cableExam,pc=>{S.examBest=Math.max(S.examBest||0,pc);store()})};
 }
 function exam(){
+ area=null;shell('exam','ex');
  page('İmtahan',`<button class="go" id="c">KABEL İMTAHANI<br><small>Ən yaxşı: ${S.examBest||0}%</small></button><button class="go" id="e">ELEKTRONİKA İMTAHANI<br><small>Ən yaxşı: ${electronicsProgress.best}%</small></button>`);
  $('c').onclick=()=>{area='cable';cableExam()};$('e').onclick=()=>{area='el';elExam()};
 }
 // ===== Track selection =====
 let area=null;
+// ===== v8 shell: fixed tab bar, track colours, progress =====
+let tabs=null;
+function shell(tab,accent){
+ const b=document.body;if(!b)return;b.dataset.a=accent||'';
+ if(!tabs){tabs=document.createElement('nav');tabs.className='tb';
+  [['home','Ana səhifə','home',home],['book','Öyrənmə','book',learnHub],['exam','İmtahan','exam',exam],['user','Profil','user',profile]].forEach(([icon,label,key,go])=>{const x=document.createElement('button');x.innerHTML=ic(icon)+label;x.dataset.k=key;x.onclick=go;tabs.append(x)});b.append(tabs)}
+ tabs.hidden=false;tabs.querySelectorAll('button').forEach(x=>x.className=x.dataset.k===tab?'on':'');
+}
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const cablePct=()=>pct(S.learned.length,T.length),elPct=()=>pct(electronicsProgress.learned.length,eList.length);
+const meter=(label,v)=>`<div class="bar" role="progressbar" aria-valuenow="${v}"><i style="width:${v}%"></i></div><small class="m">${label}: ${v}%</small>`;
+const bigCard=(id,cls,tag,title,text,cta,pic,extra)=>`<button class="hero ${cls}" id="${id}"><span class="tag">${tag}</span>${pic}<h3>${title}</h3><p>${text}</p><span class="cta"><span>${cta}</span><span>↗</span></span>${extra}</button>`;
+const trackCards=()=>bigCard('kb','','01 · TEXNİKİ TƏLİM','KABEL TEXNOLOGİYASI','AWG · Hazırlıq · Krimp · Lehim · Konnektor · Keyfiyyət','ÖYRƏNMƏYƏ BAŞLA',`<img src="${PIC['Shielded Cable']}" alt="">`,meter('Öyrənilib',cablePct()))+bigCard('eb','el','02 · TEXNİKİ TƏLİM','ELEKTRONİKA','Diod · Rezistor · Kondensator · Tranzistor · IC · Sensor','ÖYRƏNMƏYƏ BAŞLA',`<img src="${electronicsImages.mega}" alt="">`,meter('Öyrənilib',elPct()));
+const LOGO='<svg viewBox="0 0 48 48" aria-hidden="true" style="background:none"><rect x="2" y="2" width="44" height="44" rx="12" fill="#1c2535" stroke="#2f3d55"/><path d="M8 32C16 32 14 16 24 16" fill="none" stroke="#6fb1f5" stroke-width="4" stroke-linecap="round"/><rect x="24" y="9" width="14" height="14" rx="3" fill="none" stroke="#e2a35c" stroke-width="3"/><path d="M38 16h5M31 23v12h9" fill="none" stroke="#e2a35c" stroke-width="3" stroke-linecap="round"/></svg>';
+const brand=()=>`<div class="brand">${LOGO}<div><b>WIREMASTER <em>3D</em></b><small>Mühəndislik təlim platforması</small></div></div>`;
+function wire(){$('kb').onclick=cableMenu;$('eb').onclick=elMenu}
 function home(){
- area=null;
- app.innerHTML=`<div class="title">WIREMASTER <b>3D</b></div><div class="sub">İSTİQAMƏT SEÇİN</div><p id="hi" class="m" style="text-align:center"></p><button class="card" id="kb" style="min-height:130px;border-left:5px solid #20B8E8">${ic('cable')}<br><b style="font-size:1.3rem">KABEL TEXNOLOGİYASI</b><br><small>AWG, hazırlıq, krimp, lehim, konnektor, qorunma, istehsal, keyfiyyət</small></button><button class="card" id="eb" style="min-height:130px;border-left:5px solid #d98a45">${ic('bench')}<br><b style="font-size:1.3rem">ELEKTRONİKA</b><br><small>Diod, rezistor, kondensator, tranzistor, IC, sensor, sxemlər</small></button><button id="ib">${ic('exam')} İmtahan</button><p><small>Versiya 7.0</small></p>`;
- $('hi').textContent=user;$('kb').onclick=cableMenu;$('eb').onclick=elMenu;$('ib').onclick=exam;
+ area=null;shell('home');
+ app.innerHTML=`${brand()}<p id="hi" class="m"></p><h2>ÖYRƏNMƏ SAHƏSİNİ SEÇİN</h2>${trackCards()}${bigCard('ib','ex','03 · BİLİK YOXLAMASI','İMTAHAN MƏRKƏZİ','Kabel və elektronika üzrə biliklərini yoxla.','İMTAHANA KEÇ',ic('exam'),meter('Ən yaxşı orta nəticə',Math.round(((S.examBest||0)+electronicsProgress.best)/2)))}<p style="text-align:center"><small class="m">Versiya 8.0</small></p>`;
+ $('hi').textContent=user;wire();$('ib').onclick=exam;
+}
+function learnHub(){area=null;shell('book');app.innerHTML=`${brand()}<h2>Öyrənmə</h2>${trackCards()}`;wire()}
+function profile(){
+ area=null;shell('user');
+ app.innerHTML=`${brand()}<h2 id="pn"></h2><div class="pane">${RANKS[Math.min(5,S.xp/150|0)]}<br>${S.xp} XP · Mərhələ ${S.stage||0}/10</div><div class="pane">${meter('Kabel dərsləri',cablePct())}<br>${meter('Elektronika dərsləri',elPct())}<br>${meter('Kabel imtahanı',S.examBest||0)}<br>${meter('Elektronika imtahanı',electronicsProgress.best)}</div><button id="p1">Uğurlar</button><button id="p2">Ayarlar</button>`;
+ $('pn').textContent=user;$('p1').onclick=career;$('p2').onclick=settings;
 }
 function menu(){area==='el'?elMenu():area==='cable'?cableMenu():home()}
 welcome();
